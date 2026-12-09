@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var sec2 = document.createElement('div');
     sec2.className = 'hb-sec';
     sec2.appendChild(mkH2('关于应用'));
-    sec2.appendChild(mkRow('版本信息', mkVal('V1.15')));
+    sec2.appendChild(mkRow('版本信息', mkVal('V1.2')));
     sec2.appendChild(mkRow('可用平台', mkVal('本地单文件 · 手机 · 平板')));
     sec2.appendChild(mkRow('隐私授权', mkVal('数据仅存本机')));
     var logBox = null;
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本\nV1.12 折叠屏分栏 / 阔折叠适配 / 无评分载具紧凑卡 / 详情默认位置优先\nV1.11 地图放大上限保护，南北放大不再发糊';
+      logBox.textContent = 'V1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本\nV1.12 折叠屏分栏 / 阔折叠适配 / 无评分载具紧凑卡 / 详情默认位置优先';
       sec2.appendChild(logBox);
 
 
@@ -364,14 +364,10 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 
   (function hbNotice(){
-    var VER = 'V1.15';
+    var VER = 'V1.2';
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '设置页“清除所有存储数据”改为点击后弹窗确认，取消不会删除任何数据',
-      '消除误触清档风险：原来轻触即清空进度与设置，现改为二次确认',
-      '清除后仍恢复到初始状态，首次启动的更新公告会自动保留已读标记',
-      '折叠屏分栏、阔折叠适配稳定，宽屏列表与详情同屏',
-      '地图点位图标资源全部命中，不再出现空白标记'
+      '修复了已知的错误，优化了所有加载的速度'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
     function hideLayer(dlg){
