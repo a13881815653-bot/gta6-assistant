@@ -111,16 +111,15 @@ var _mi=setInterval(function(){
     mo.observe(document.documentElement,{childList:true,subtree:true});
   });
 })();
-// 设置页"清除所有存储数据"按钮: 原生绑定(不依赖框架事件表)
+// 设置页"清除所有存储数据"按钮: 轻点(位移<12px)后弹确认窗, 滑动/长按不触发
 (function(){
+  var MASK_ID='hb-confirm-clear';
   function bindClear(){
     var el=document.getElementById('clear-all-data');
     if(!el||el.__hbClearBound)return;
     el.__hbClearBound=1;
     el.style.cursor='pointer';
-    var fire=function(){
-      if(el.__hbFired)return;
-      el.__hbFired=1;
+    var doClear=function(){
       var keepNotice=null;
       try{
         var raw=localStorage.getItem('hbstore:leonida-wechat-preview-232');
@@ -146,16 +145,71 @@ var _mi=setInterval(function(){
         catch(e){location.reload();}
       },600);
     };
-    el.__hbFire=fire;
-    el.addEventListener('click',fire,true);
-    el.addEventListener('touchend',fire,true);
-    el.addEventListener('pointerup',fire,true);
+    var closeMask=function(){
+      var m=document.getElementById(MASK_ID);
+      if(m&&m.parentNode)m.parentNode.removeChild(m);
+    };
+    var openMask=function(){
+      if(document.getElementById(MASK_ID))return;
+      var mask=document.createElement('div');
+      mask.id=MASK_ID;
+      mask.setAttribute('style','position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;');
+      var card=document.createElement('div');
+      card.setAttribute('style','width:100%;max-width:330px;background:#232327;color:#f2f2f4;border-radius:16px;padding:22px 20px 14px;box-sizing:border-box;font-family:inherit;box-shadow:0 18px 46px rgba(0,0,0,.5);');
+      var h=document.createElement('div');
+      h.textContent='清除所有存储数据？';
+      h.setAttribute('style','font-size:17px;font-weight:600;line-height:1.45;margin-bottom:10px;');
+      var p=document.createElement('div');
+      p.textContent='将删除本机全部进度与设置，恢复到初始状态。此操作无法撤销。';
+      p.setAttribute('style','font-size:14px;line-height:1.65;color:#a9a9b0;margin-bottom:18px;');
+      var row=document.createElement('div');
+      row.setAttribute('style','display:flex;');
+      var bNo=document.createElement('div');
+      bNo.textContent='取消';
+      bNo.setAttribute('style','flex:1;text-align:center;padding:12px 0;border-radius:11px;background:#333338;color:#f2f2f4;font-size:15px;cursor:pointer;margin-right:10px;');
+      var bYes=document.createElement('div');
+      bYes.textContent='确定清除';
+      bYes.setAttribute('style','flex:1;text-align:center;padding:12px 0;border-radius:11px;background:#ff453a;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer;');
+      var stop=function(ev){try{ev.stopPropagation();}catch(e){}};
+      card.addEventListener('click',stop);
+      card.addEventListener('touchend',stop);
+      bNo.addEventListener('click',function(ev){stop(ev);closeMask();});
+      bYes.addEventListener('click',function(ev){stop(ev);closeMask();doClear();});
+      mask.addEventListener('click',function(ev){if(ev.target===mask)closeMask();});
+      row.appendChild(bNo);row.appendChild(bYes);
+      card.appendChild(h);card.appendChild(p);card.appendChild(row);
+      mask.appendChild(card);
+      document.body.appendChild(mask);
+    };
+    var sx=0,sy=0,st=0,moved=0,lastTouch=0;
+    el.addEventListener('touchstart',function(ev){
+      var t=ev.touches&&ev.touches[0];
+      if(!t)return;
+      sx=t.clientX;sy=t.clientY;st=Date.now();moved=0;
+    },true);
+    el.addEventListener('touchmove',function(ev){
+      var t=ev.touches&&ev.touches[0];
+      if(!t)return;
+      if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12)moved=1;
+    },true);
+    el.addEventListener('touchend',function(ev){
+      lastTouch=Date.now();
+      if(moved)return;
+      if(st&&Date.now()-st>900)return;
+      try{ev.preventDefault();}catch(e){}
+      try{ev.stopPropagation();}catch(e){}
+      openMask();
+    },true);
+    el.addEventListener('click',function(ev){
+      if(Date.now()-lastTouch<800){try{ev.stopPropagation();}catch(e){}return;}
+      try{ev.preventDefault();}catch(e){}
+      try{ev.stopPropagation();}catch(e){}
+      try{if(ev&&ev.stopImmediatePropagation)ev.stopImmediatePropagation();}catch(e){}
+      openMask();
+    },true);
   }
   var mo2=new MutationObserver(bindClear);
-  document.addEventListener('DOMContentLoaded',function(){
-    bindClear();
-    mo2.observe(document.body,{childList:true,subtree:true});
-  });
+  document.addEventListener('DOMContentLoaded',function(){bindClear();mo2.observe(document.body,{childList:true,subtree:true});});
 })();
 // 设置页: 关于应用只保留"更新日志"一项
 (function(){
