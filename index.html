@@ -245,6 +245,8 @@ document.addEventListener('DOMContentLoaded',function(){
         var tabs = pg.querySelectorAll('.vehicle-tab');
         if (!tabs.length) continue;
         pg.setAttribute('data-hbpos', '1');
+        // Default to the location tab only while the initial tab is still selected.
+        if (tabs[0].getAttribute('aria-pressed') !== 'true') continue;
         for (var j = 0; j < tabs.length; j++) {
           var tn = (tabs[j].textContent || '').replace(/\s+/g, '');
           if (tn.indexOf('位置') === 0) {
