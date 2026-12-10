@@ -41,6 +41,36 @@ document.addEventListener('DOMContentLoaded',function(){
 .settings-row.danger-row .row-title{color:#ff6b7a!important}
 .settings-row.danger-row .arrow{color:#ff6b7a!important}
 </style>
+<style>
+  .map-tools { transition: opacity 180ms ease; }
+  html.map-controls-idle .map-tools:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-tools { transition: none; }
+  }
+</style>
+<script>
+  (() => {
+    let timer;
+    const atlasRoute = /^#\/?pages\/atlas\/atlas(?:[/?]|$)/;
+    const wakeMapControls = () => {
+      clearTimeout(timer);
+      document.documentElement.classList.remove('map-controls-idle');
+      if (atlasRoute.test(location.hash)) {
+        timer = setTimeout(() => {
+          document.documentElement.classList.add('map-controls-idle');
+        }, 5000);
+      }
+    };
+    for (const event of ['pointerdown', 'pointermove', 'wheel', 'focusin']) {
+      document.addEventListener(event, wakeMapControls, { capture: true, passive: true });
+    }
+    window.addEventListener('hashchange', wakeMapControls);
+    wakeMapControls();
+  })();
+</script>
 </head>
   <body>
 
@@ -329,7 +359,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var sec2 = document.createElement('div');
     sec2.className = 'hb-sec';
     sec2.appendChild(mkH2('关于应用'));
-    sec2.appendChild(mkRow('版本信息', mkVal('V1.2')));
+    sec2.appendChild(mkRow('版本信息', mkVal('V1.21')));
     sec2.appendChild(mkRow('可用平台', mkVal('本地单文件 · 手机 · 平板')));
     sec2.appendChild(mkRow('隐私授权', mkVal('数据仅存本机')));
     var logBox = null;
@@ -340,7 +370,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本\nV1.12 折叠屏分栏 / 阔折叠适配 / 无评分载具紧凑卡 / 详情默认位置优先';
+      logBox.textContent = 'V1.21 本次更新了图鉴资料，地图控件，备份优化\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本\nV1.12 折叠屏分栏 / 阔折叠适配 / 无评分载具紧凑卡 / 详情默认位置优先';
       sec2.appendChild(logBox);
 
 
@@ -366,10 +396,10 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 
   (function hbNotice(){
-    var VER = 'V1.2';
+    var VER = 'V1.21';
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '修复了已知的错误，优化了所有加载的速度'
+      '本次更新了图鉴资料，地图控件，备份优化'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
     function hideLayer(dlg){
