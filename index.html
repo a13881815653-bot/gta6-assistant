@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var sec2 = document.createElement('div');
     sec2.className = 'hb-sec';
     sec2.appendChild(mkH2('关于应用'));
-    sec2.appendChild(mkRow('版本信息', mkVal('V1.21')));
+    sec2.appendChild(mkRow('版本信息', mkVal('V1.22')));
     sec2.appendChild(mkRow('可用平台', mkVal('本地单文件 · 手机 · 平板')));
     sec2.appendChild(mkRow('隐私授权', mkVal('数据仅存本机')));
     var logBox = null;
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.22 新增载具、武器与地图点位双向联动；图鉴获取时可选择具体获取地点或无指定地点。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -454,11 +454,12 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 
   (function hbNotice(){
-    var VER = 'V1.21';
+    var VER = 'V1.22';
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '本次更新了图鉴资料，地图控件，备份优化',
-      '地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示'
+      '新增载具、武器与地图点位双向联动。',
+      '在地图标记完成可同步车库与已获取状态。',
+      '在图鉴获取时可选择具体地点或无指定地点。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
     function hideLayer(dlg){
