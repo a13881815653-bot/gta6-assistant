@@ -24,11 +24,11 @@
       requestAnimationFrame(()=>{
         window.dispatchEvent(new Event('resize'));
         // Runtime selector queries are asynchronous; wait for the new layout.
-        setTimeout(()=>{
+        [100,350,700].forEach(delay=>setTimeout(()=>{
           try{const pages=window.getCurrentPages?.(),page=pages?.[pages.length-1];
             if(page&&typeof page.measure==='function'&&String(page.route||'').includes('atlas/'))page.measure();
           }catch(_){}
-        },100);
+        },delay));
       });
     });
     document.body.appendChild(button);sync();
