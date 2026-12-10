@@ -1,6 +1,42 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-<script src="assets/app.js?v=1.2.3-compare-select"></script>
+<script src="assets/app.js?v=1.2.3-garage-history"></script>
 <link rel="stylesheet" href="assets/vehicle-ranking.css?v=3">
+<style>
+.hb-garage-sale-slot{flex-direction:column!important}
+.hb-garage-sale-slot>.entry-card{flex:1}
+.hb-garage-sale-slot>.hb-garage-sell{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;margin-top:5px;width:100%;min-height:34px;padding:6px 12px;border:1px solid rgba(255,255,255,.24);border-radius:8px;background:rgba(60,30,53,.72);color:#ffc0dc;font-size:14px;font-weight:600;cursor:pointer}
+.hb-vehicle-sale-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:2147483002;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+.hb-vehicle-sale-panel{width:100%;max-width:420px;box-sizing:border-box;padding:20px;border-radius:17px;background:#292738;color:white;font:16px/1.55 system-ui,sans-serif;box-shadow:0 12px 48px #0007}
+.hb-vehicle-sale-panel h3{margin:0 0 10px;font-size:20px}
+.hb-vehicle-sale-panel p{margin:0 0 17px;color:#e5dce9;white-space:normal}
+.hb-vehicle-sale-panel button{display:block;width:100%;min-height:44px;border:0;border-radius:9px;margin:8px 0 0;padding:9px;font:600 15px system-ui,sans-serif;color:white;background:#464353;cursor:pointer}
+.hb-vehicle-sale-panel .normal{background:#774b7c}
+.hb-vehicle-sale-panel .danger{background:#833a52;color:#fff}
+
+.hb-lost-history-entry{margin-top:6px;background:rgba(62,43,77,.65)!important}
+.hb-lost-history-entry-count{color:#edc4e8;font-size:14px}
+.hb-lost-history-overlay{position:fixed;inset:0;background:#000a;z-index:2147483001;display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.hb-lost-history-panel{width:100%;max-width:580px;max-height:min(82vh,760px);display:flex;flex-direction:column;box-sizing:border-box;padding:16px;border-radius:18px;background:#292738;color:white;box-shadow:0 12px 48px #0008;font:15px/1.45 system-ui,sans-serif}
+.hb-lost-history-header{display:flex;align-items:center;gap:12px;padding-bottom:10px}
+.hb-lost-history-header h2{margin:0;font-size:20px;line-height:1.3}
+.hb-lost-history-back{border:0;background:#474055;color:white;border-radius:10px;width:42px;height:42px;font:30px/1 system-ui,sans-serif;cursor:pointer}
+.hb-lost-history-count,.hb-lost-history-tip{color:#d4cbdc}
+.hb-lost-history-count{font-size:13px}
+.hb-lost-history-tip{margin:0 0 12px;font-size:14px}
+.hb-lost-history-list{min-height:0;overflow:auto;overscroll-behavior:contain;padding:1px 2px 2px;display:flex;flex-direction:column;gap:8px}
+.hb-lost-history-card{display:flex;align-items:center;gap:10px;background:#3c374b;border-radius:10px;padding:9px;flex-shrink:0}
+.hb-lost-history-photo{width:84px;height:61px;background:#474255;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.hb-lost-history-photo img{width:100%;height:100%;object-fit:contain}
+.hb-lost-history-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.hb-lost-history-info strong{overflow-wrap:anywhere;font-size:15px;line-height:1.3}
+.hb-lost-history-info span{font-size:12px;color:#d2cadb;overflow-wrap:anywhere}
+.hb-lost-history-badge{color:#ffc0dc;font-size:12px;align-self:flex-start}
+.hb-lost-history-restore{border:0;border-radius:8px;background:#774b7c;color:#fff;padding:9px 13px;min-height:36px;font:600 14px system-ui,sans-serif;cursor:pointer;flex-shrink:0}
+.hb-lost-history-restore:disabled{opacity:.55}
+.hb-lost-history-empty{text-align:center;color:#d4cbdc;padding:24px 8px;margin:0}
+@media(max-width:350px){.hb-lost-history-photo{width:60px;height:48px}.hb-lost-history-card{gap:7px}.hb-lost-history-restore{padding:8px}}
+</style>
+
 <script src="assets/vehicle-ranking.js?v=4" defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -434,7 +470,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.2.3 新增属性提升攻略及36张配图（支持分享与地图定位）、豪华腕表图鉴、地图筛选和点位，补充载具、武器及保险箱资料，修复属性攻略封面、腕表配图、兰迪任务章节、无指定地点备份及新增载具点位联动。新增载具评分排行榜，支持图片卡片、搜索、详情返回位置记忆、快速置顶置底及点击音效，优化地图点位卡片弹出速度，修复载具和武器对比搜索后无法选择的问题。\nV1.22 新增载具、武器与地图点位双向联动；地图和图鉴获取时均可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.2.3 新增属性提升攻略及36张配图（支持分享与地图定位）、豪华腕表图鉴、地图筛选和点位，补充载具、武器及保险箱资料，修复属性攻略封面、腕表配图、兰迪任务章节、无指定地点备份及新增载具点位联动。新增载具评分排行榜，支持图片卡片、搜索、详情返回位置记忆、快速置顶置底及点击音效，优化地图点位卡片弹出速度，修复载具和武器对比搜索后无法选择的问题。新增车库出售及永久失去历史，支持误操作恢复并保留已获取点位。\nV1.22 新增载具、武器与地图点位双向联动；地图和图鉴获取时均可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -461,14 +497,15 @@ document.addEventListener('DOMContentLoaded',function(){
 
   (function hbNotice(){
     var VER = 'V1.2.3';
-    var NOTICE_REV = VER + '-compare-select';
+    var NOTICE_REV = VER + '-garage-history';
     var KEY = 'hb_notice_seen';
     var LINES = [
       '新增19条属性提升攻略、36张配图与34款豪华腕表。',
       '补充载具、武器及保险箱获取资料。',
       '新增地图筛选、停车点和游戏彩蛋攻略；补齐封面、腕表配图及备份记录。',
       '新增载具评分排行榜，支持图片卡片、搜索、详情返回位置记忆、一键置顶置底及点击音效。',
-      '优化地图点位卡片弹出速度，修复载具和武器对比搜索后无法选择的问题。'
+      '优化地图点位卡片弹出速度，修复载具和武器对比搜索后无法选择的问题。',
+      '新增车库出售及永久失去历史，支持误操作恢复并保留已获取点位。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === NOTICE_REV; } catch (e) { return false; } }
     function hideLayer(dlg){
