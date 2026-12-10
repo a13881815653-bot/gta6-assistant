@@ -20,16 +20,7 @@
     button.addEventListener('click',()=>{
       collapsed=!collapsed;sync();
 
-      // Recalculate map viewport dimensions after the rail changes.
-      requestAnimationFrame(()=>{
-        window.dispatchEvent(new Event('resize'));
-        // Runtime selector queries are asynchronous; wait for the new layout.
-        [100,350,700].forEach(delay=>setTimeout(()=>{
-          try{const pages=window.getCurrentPages?.(),page=pages?.[pages.length-1];
-            if(page&&typeof page.measure==='function'&&String(page.route||'').includes('atlas/'))page.measure();
-          }catch(_){}
-        },delay));
-      });
+
     });
     const rail=document.createElement('nav');rail.id='hb-native-rail';rail.setAttribute('aria-label','主导航');
     const items=[['首页','首页','pages/home/home','⌂'],['载具','载具图鉴','pages/catalog/catalog?section=vehicles','▰'],['武器','武器图鉴','pages/catalog/catalog?section=weapons','◎'],['地图','地图','pages/atlas/atlas','⌖'],['更多','更多','','•••']];
@@ -46,6 +37,11 @@
       };list.appendChild(tab);
     });
     function update(){
+      const headers=[...document.querySelectorAll('.app-nav')].filter(x=>x.getBoundingClientRect().height>0&&x.getBoundingClientRect().bottom>0&&getComputedStyle(x).visibility!=='hidden');
+      const header=headers[headers.length-1];
+      const atlas=[...document.querySelectorAll('.atlas-viewport')].filter(x=>x.getBoundingClientRect().width>0).pop();
+      const bottom=atlas?atlas.getBoundingClientRect().top:header?header.getBoundingClientRect().bottom:76;
+      root.style.setProperty('--hb-nav-bottom',Math.max(0,bottom)+'px');
       const docks=[...document.querySelectorAll('.hb-floating-dock .dock')].filter(x=>x.getBoundingClientRect().width>0);
       const dock=docks[docks.length-1];
       list.querySelectorAll('button').forEach((tab,i)=>{
