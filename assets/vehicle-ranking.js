@@ -3,6 +3,8 @@
 
   const storageKey = 'hb_vehicle_ranking_scroll_v1';
   let active = null;
+  let returnContext = null;
+  let resumeTimer = null;
   let savedScroll = 0;
   try {
     savedScroll = Math.max(0, Number(localStorage.getItem(storageKey)) || 0);
@@ -35,6 +37,7 @@
     const panel = active;
     storePosition();
     clearTimeout(panel.saveTimer);
+    panel.photoObserver?.disconnect();
     active = null;
     panel.root.remove();
     document.removeEventListener('keydown', handleKey);
@@ -62,7 +65,69 @@
     }
   }
 
-  function open(vehicles, scoreFor, navigateToDetail) {
+  function photoPath(source) {
+    const artwork = /^art:(\d+):(.+)$/.exec(source || '');
+    return artwork
+      ? '/photo-packs/p' + artwork[1].padStart(2, '0') + '/' + artwork[2] + '.webp'
+      : source;
+  }
+
+  async function loadPhoto(image) {
+    if (!image.isConnected || image.dataset.loaded) return;
+    image.dataset.loaded = 'true';
+    const path = photoPath(image.dataset.source);
+    if (!path) return;
+    try {
+      const source = typeof window.resolveGuidePhoto === 'function'
+        ? await window.resolveGuidePhoto(path)
+        : path;
+      if (!source) throw new Error("Image unavailable");
+      if (image.isConnected) image.src = source;
+    } catch (_) {
+      image.closest('.hb-rank-photo')?.classList.add('hb-rank-photo-missing');
+    }
+  }
+
+  function observePhotos(list) {
+    const images = list.querySelectorAll('.hb-rank-photo img[data-source]');
+    if (typeof IntersectionObserver !== 'function') {
+      images.forEach(loadPhoto);
+      return null;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        loadPhoto(entry.target);
+      });
+    }, {root: list, rootMargin: '180px 0px'});
+    images.forEach(image => observer.observe(image));
+    return observer;
+  }
+
+  function resume() {
+    clearTimeout(resumeTimer);
+    if (!returnContext || location.hash !== returnContext.catalogHash) return;
+    // Let the native catalog page become visible before restoring the dialog.
+    resumeTimer = setTimeout(() => {
+      if (!returnContext || location.hash !== returnContext.catalogHash || active) return;
+      const context = returnContext;
+      returnContext = null;
+      open(...context.args);
+    }, 80);
+  }
+
+  function canReturn() {
+    const query = location.hash.split('?')[1] || '';
+    return !!returnContext && new URLSearchParams(query).get('fromRanking') === '1';
+  }
+
+  function returnToRanking() {
+    if (!canReturn()) return;
+    returnContext.navigateBack();
+  }
+
+  function open(vehicles, scoreFor, navigateToDetail, navigateBack) {
     if (active) return;
     const ranked = vehicles.map((item, order) => {
       const result = scoreFor(item);
@@ -111,21 +176,35 @@
       if (row.score !== null && row.score !== lastScore) rank = index + 1;
       lastScore = row.score;
       const rowButton = button('hb-rank-row', null, () => {
+        returnContext = {
+          args: [vehicles, scoreFor, navigateToDetail, navigateBack],
+          catalogHash: location.hash,
+          navigateBack
+        };
         close(false);
-        navigateToDetail(row.item.id);
+        navigateToDetail(row.item.id, resume);
       });
       rowButton.setAttribute('data-vehicle-id', row.item.id);
       rowButton.setAttribute('data-score', row.score === null ? '' : String(row.score));
       const number = element('span', 'hb-rank-number',
         row.score === null ? '—' : String(rank));
       if (rank <= 3 && row.score !== null) number.classList.add('hb-rank-leading');
+      const photo = element('span', 'hb-rank-photo');
+      const image = element('img', 'hb-rank-image');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      if (row.item.image) image.dataset.source = row.item.image;
+      else photo.classList.add('hb-rank-photo-missing');
+      image.addEventListener('error', () => photo.classList.add('hb-rank-photo-missing'));
+      photo.append(image, element('span', 'hb-rank-photo-placeholder', '暂无图片'));
       const description = element('span', 'hb-rank-description');
       description.append(
         element('span', 'hb-rank-name', row.item.name),
         element('span', 'hb-rank-meta', [row.item.nameEn, row.item.type].filter(Boolean).join(' · '))
       );
       const score = element('span', 'hb-rank-score', row.score === null ? '—' : row.score.toFixed(1));
-      rowButton.append(number, description, score);
+      rowButton.append(number, photo, description, score);
       const item = element('div', 'hb-rank-list-item');
       item.setAttribute('role', 'listitem');
       item.appendChild(rowButton);
@@ -146,8 +225,9 @@
     panel.append(header, summary, columns, list, actions);
     root.appendChild(panel);
     document.body.appendChild(root);
-    active = {root, list, previousFocus, saveTimer: null};
+    active = {root, list, previousFocus, saveTimer: null, photoObserver: null};
     list.scrollTop = savedScroll;
+    active.photoObserver = observePhotos(list);
     list.addEventListener('scroll', () => {
       if (!active || active.list !== list) return;
       clearTimeout(active.saveTimer);
@@ -158,6 +238,20 @@
   }
 
   window.addEventListener('pagehide', storePosition);
-  window.addEventListener('hashchange', () => close(false));
-  window.__hbVehicleRanking = {open, close};
+  window.addEventListener('hashchange', () => {
+    close(false);
+    if (location.hash.startsWith('#/pages/home/home')) {
+      returnContext = null;
+      clearTimeout(resumeTimer);
+    } else {
+      resume();
+    }
+  });
+  window.__hbVehicleRanking = {
+    open,
+    close,
+    canReturn,
+    returnToRanking,
+    resume
+  };
 })();
