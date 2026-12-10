@@ -6,7 +6,7 @@
 <link rel="preload" as="script" href="assets/chunks/953.4c496d-1cdca0affad75db2.js">
 <link rel="preload" as="script" href="assets/chunks/mor.g.7584f1-1a3d3984bdd5957c.js">
 <link rel="preload" as="script" href="assets/chunks/swiper.min-df178d935914fb63.js">
-<script src="assets/app.js?v=1.2.7"></script>
+<script src="assets/app.js?v=1.2.8"></script>
 <link rel="stylesheet" href="assets/vehicle-ranking.css?v=3">
 <style>
 .hb-compare-variants{margin:12px 0 4px}
@@ -181,7 +181,9 @@ document.addEventListener('DOMContentLoaded',function(){
     wakeMapControls();
   })();
 </script>
-<style>[id^="pages/catalog/catalog"] .weapon-slot .entry-picture{position:relative;display:block!important;aspect-ratio:2 / 1!important}[id^="pages/catalog/catalog"] .weapon-slot .entry-category{position:absolute!important;top:0;left:0;z-index:2}[id^="pages/catalog/catalog"] .weapon-slot .thumb{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}</style></head>
+<style>[id^="pages/catalog/catalog"] .weapon-slot .entry-picture{position:relative;display:block!important;aspect-ratio:2 / 1!important}[id^="pages/catalog/catalog"] .weapon-slot .entry-category{position:absolute!important;top:0;left:0;z-index:2}[id^="pages/catalog/catalog"] .weapon-slot .thumb{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}</style><link rel="stylesheet" href="assets/sidebar-nav.css?v=2">
+<script src="assets/sidebar-nav.js?v=2" defer></script>
+</head>
   <body>
 
 <script type="text/plain" id="__pf-0"></script>
@@ -307,8 +309,8 @@ document.addEventListener('DOMContentLoaded',function(){
   window.__hbPreferLocation = function(){ return opt.posFirst; };
 
   var CSS = [
-    ':root{--hb-left:50vw;--hb-right:50vw}',
-    'body.hb-wide{--hb-left:38vw;--hb-right:62vw}',
+    ':root{--hb-left:calc((100vw - var(--hb-rail,0px)) / 2);--hb-right:calc((100vw - var(--hb-rail,0px)) / 2)}',
+    'body.hb-wide{--hb-left:calc((100vw - var(--hb-rail,0px)) * .38);--hb-right:calc((100vw - var(--hb-rail,0px)) * .62)}',
     'body.hb-split .tiga-tabbar{position:relative!important;z-index:30!important}',
     'body.hb-split .tiga-page-wrap{display:block!important}',
     'body.hb-split .tiga-page-wrap:not(:nth-last-child(1)):not(:nth-last-child(2)){display:none!important}',
@@ -437,7 +439,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var sec2 = document.createElement('div');
     sec2.className = 'hb-sec';
     sec2.appendChild(mkH2('关于应用'));
-    sec2.appendChild(mkRow('版本信息', mkVal('V1.2.7')));
+    sec2.appendChild(mkRow('版本信息', mkVal('V1.2.8')));
     sec2.appendChild(mkRow('可用平台', mkVal('本地单文件 · 手机 · 平板')));
     sec2.appendChild(mkRow('隐私授权', mkVal('数据仅存本机')));
     var logBox = null;
@@ -448,7 +450,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.2.7 修复武器图片裁切，优化图鉴图片加载，统一载具位置地图及点位高亮。\nV1.2.6 优化页面切换与操作流畅度。\nV1.2.5 优化资源加载速度，修复地图隐藏状态记忆。\nV1.2.4 新增基础车型与变体快捷对比。\nV1.2.3 更新图鉴和攻略资料，新增豪华腕表、载具评分排行榜、车库出售及永久失去记录，优化地图、对比和备份。'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.2.8 新增可收起侧边导航与地图分类列表，优化密集点位渲染。\nV1.2.7 修复武器图片裁切，优化图鉴图片加载，统一载具位置地图及点位高亮。\nV1.2.6 优化页面切换与操作流畅度。\nV1.2.5 优化资源加载速度，修复地图隐藏状态记忆。\nV1.2.4 新增基础车型与变体快捷对比。'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -474,11 +476,11 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 
   (function hbNotice(){
-    var VER = 'V1.2.7';
+    var VER = 'V1.2.8';
     var NOTICE_REV = VER;
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '修复武器图片裁切，优化图鉴加载，统一载具位置地图及点位高亮。'
+      '新增可收起侧边导航与地图分类列表，优化密集点位渲染。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === NOTICE_REV; } catch (e) { return false; } }
     function hideLayer(dlg){

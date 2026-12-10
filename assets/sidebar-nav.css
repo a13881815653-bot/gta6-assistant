@@ -1,0 +1,81 @@
+/* Side navigation is a layout change only; all navigation and category actions
+   remain attached to their original components. */
+:root{--hb-rail:60px;--hb-left:calc((100vw - var(--hb-rail)) / 2);--hb-right:calc((100vw - var(--hb-rail)) / 2)}
+@media(max-width:600px){:root{--hb-rail:50px}}
+body.hb-wide{--hb-left:calc((100vw - var(--hb-rail)) * .38);--hb-right:calc((100vw - var(--hb-rail)) * .62)}
+body .tiga-tabbar__container{box-sizing:border-box;padding-left:var(--hb-rail)}
+body .app-nav{left:var(--hb-rail)!important;right:0!important;width:calc(100% - var(--hb-rail))!important}
+body.hb-split .tiga-page-wrap:nth-last-child(2){left:var(--hb-rail)!important}
+body.hb-split .tiga-page-wrap:last-child{left:calc(var(--hb-rail) + var(--hb-left))!important}
+.hb-floating-dock .dock,.hb-floating-dock .map-navigation .dock{
+  left:0!important;right:auto!important;top:0!important;bottom:0!important;
+  width:var(--hb-rail)!important;max-width:none!important;height:auto!important;
+  border-radius:0!important;border:0!important;border-right:1px solid rgba(232,217,255,.18)!important;
+  background:linear-gradient(170deg,#392b51,#252940)!important;box-shadow:none!important;
+  backdrop-filter:none!important;transition:none!important
+}
+.hb-floating-dock .dock .tabs{
+  inset:0!important;width:100%!important;height:100%!important;
+  display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  padding:calc(max(var(--nav-total,48px),40px) + 8px) 4px 12px!important;gap:6px;
+  overflow-y:auto;opacity:1!important;pointer-events:auto!important
+}
+.hb-floating-dock .dock .pill-track,.hb-floating-dock .dock .opener{display:none!important}
+.hb-floating-dock .dock .tab{flex:0 0 51px!important;min-height:51px;width:100%;height:51px!important;max-height:51px;gap:4px!important;border-radius:12px!important;font-size:11px!important;transition:background .14s ease}
+.hb-floating-dock .dock .tab.current,.hb-floating-dock .dock .more-trigger.is-open{background:#fff!important;color:#a92b70!important}
+.hb-floating-dock .dock .tab tiga-image{width:21px!important;height:21px!important}
+.hb-floating-dock .dock .tab tiga-image,.hb-floating-dock .dock .tab tiga-text{animation:none!important}
+.hb-floating-dock .more-menu,.hb-floating-dock .map-navigation .more-menu{
+  left:calc(var(--hb-rail) + 8px)!important;right:auto!important;top:calc(var(--nav-total,48px) + 8px)!important;bottom:auto!important;
+  max-width:calc(100vw - var(--hb-rail) - 16px)!important;width:320px!important;transform-origin:0 0!important
+}
+.hb-floating-dock .menu-backdrop{left:var(--hb-rail)!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas{left:var(--hb-rail)!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-layer.open{pointer-events:none!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-layer .atlas-shade{display:none!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-layer .atlas-sheet{
+  top:10px!important;left:8px!important;right:auto!important;bottom:28px!important;
+  box-sizing:border-box;width:min(300px,calc(100% - 60px));padding:12px!important;
+  display:flex!important;flex-direction:column;gap:3px;border-radius:14px!important;
+  background:linear-gradient(160deg,#362946,#272a41)!important;color:#fff;
+  border:1px solid rgba(232,217,255,.2);box-shadow:0 4px 24px rgba(16,9,25,.35)!important;
+  transform:translateX(calc(-100% - 12px))!important;pointer-events:none!important;
+  overflow:hidden;
+}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-layer.open .atlas-sheet{transform:translateX(0)!important;pointer-events:auto!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .sheet-handle{display:none!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-scroll{height:0!important;min-height:0;flex:1 1 auto;overflow-y:auto!important;overscroll-behavior:contain}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-grid{grid-template-columns:minmax(0,1fr)!important;gap:5px}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-option{min-height:38px;border-radius:8px!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-symbol{width:22px;height:22px}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-caption{flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:5px}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-caption tiga-text:first-child{min-width:0;white-space:normal;text-align:left}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas-sheet .type-progress{flex:none}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .map-tools{--dock-clearance:calc(2rem + env(safe-area-inset-bottom))}
+@media(max-height:420px){.hb-floating-dock .dock .tabs{padding-top:6px!important;gap:2px}.hb-floating-dock .dock .tab{flex-basis:43px!important;min-height:43px;max-height:43px}}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .map-tools{--dock-clearance:calc(2rem + env(safe-area-inset-bottom))!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-trigger{position:fixed!important;left:calc(var(--hb-rail) + 8px)!important;top:calc(var(--nav-total,48px) + 10px)!important;right:auto!important;bottom:auto!important;display:flex!important;align-items:center;gap:7px;width:auto!important;padding:0 12px!important;border-radius:10px!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-trigger::after{content:"类别";font-size:13px;font-weight:600;white-space:nowrap}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas.tools-idle .map-tools{opacity:1!important;visibility:visible!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas.tools-idle .filter-trigger{pointer-events:auto!important}
+/* The drawer title replaces the category launcher while it is open. */
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas:has(.filter-layer.open) .filter-trigger{visibility:hidden!important;pointer-events:none!important}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas.tools-idle .map-tool-button,
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas.tools-idle .map-zoom-pill,
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .atlas.tools-idle .map-search{pointer-events:auto!important}
+@media(max-width:600px){
+  :is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-layer .atlas-sheet{width:min(270px,calc(100% - 88px))}
+}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .hb-map-density-hint{position:absolute;right:10px;top:10px;z-index:2;max-width:calc(100% - 100px);padding:7px 10px;border-radius:9px;color:white;background:#28243de8;font-size:12px;pointer-events:none}
+/* Compact rail: the handle remains available and the main content reflows. */
+:root.hb-rail-collapsed{--hb-rail:28px}
+.hb-rail-collapsed .hb-floating-dock .dock .tabs{display:none!important;pointer-events:none!important}
+#hb-rail-toggle{
+  position:fixed;z-index:110;left:0;top:0;width:var(--hb-rail);height:43px;
+  display:flex;align-items:center;justify-content:center;border:0;border-radius:0;
+  background:transparent;color:#fff;cursor:pointer;padding:0;touch-action:manipulation;
+}
+#hb-rail-toggle svg{width:21px;height:21px;pointer-events:none}
+#hb-rail-toggle:focus-visible{outline:2px solid #ffb9eb;outline-offset:-4px}
+.hb-rail-collapsed #hb-rail-toggle svg{width:17px;height:17px}
+@media(max-height:420px){.hb-floating-dock .dock .tabs{padding-top:43px!important}}
