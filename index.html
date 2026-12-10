@@ -457,13 +457,15 @@ document.addEventListener('DOMContentLoaded',function(){
 
   (function hbNotice(){
     var VER = 'V1.2.3';
+    var NOTICE_REV = VER + '-ranking';
     var KEY = 'hb_notice_seen';
     var LINES = [
       '新增19条属性提升攻略、36张配图与34款豪华腕表。',
       '补充载具、武器及保险箱获取资料。',
-      '新增地图筛选、停车点和游戏彩蛋攻略；补齐封面、腕表配图及备份记录。'
+      '新增地图筛选、停车点和游戏彩蛋攻略；补齐封面、腕表配图及备份记录。',
+      '新增载具评分排行榜，支持图片卡片、详情返回位置记忆及一键置顶、置底。'
     ];
-    function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
+    function isSeen(){ try { return localStorage.getItem(KEY) === NOTICE_REV; } catch (e) { return false; } }
     function hideLayer(dlg){
       var layer = dlg.parentElement;
       while (layer && layer !== document.body && !(layer.className && String(layer.className).indexOf('release-layer') >= 0)) layer = layer.parentElement;
@@ -498,7 +500,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var c = dlg.querySelector('.release-close');
       if (c && !c.__hbSeen) {
         c.__hbSeen = 1;
-        var mark = function(){ try { localStorage.setItem(KEY, VER); } catch (e) {} };
+        var mark = function(){ try { localStorage.setItem(KEY, NOTICE_REV); } catch (e) {} };
         c.addEventListener('click', mark, true);
         c.addEventListener('touchend', mark, true);
         c.addEventListener('pointerup', mark, true);
@@ -523,7 +525,7 @@ document.addEventListener('DOMContentLoaded',function(){
       close.textContent = '我知道了';
       close.style.cssText = 'display:block;width:100%;margin-top:20px;padding:10px;border:0;border-radius:10px;background:#ef558d;color:#fff;font-size:16px;cursor:pointer;';
       close.addEventListener('click', function(){
-        try { localStorage.setItem(KEY, VER); } catch (e) {}
+        try { localStorage.setItem(KEY, NOTICE_REV); } catch (e) {}
         overlay.remove();
       });
       dialog.append(title, content, close);
