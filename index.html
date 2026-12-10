@@ -42,6 +42,31 @@ document.addEventListener('DOMContentLoaded',function(){
 .settings-row.danger-row .arrow{color:#ff6b7a!important}
 </style>
 <style>
+  .atlas-pin.pin-completed,
+  .atlas-pin.pin-completed .pin-icon,
+  .atlas-pin.pin-completed .pin-image,
+  .atlas-pin.pin-completed .parking-pin,
+  .atlas-pin.pin-completed .pickup-pin {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  .atlas-pin.pin-completed::after {
+    content: '✓';
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 4;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #22a75c;
+    border: 1px solid white;
+    color: white;
+    font: bold 12px/15px sans-serif;
+    text-align: center;
+    pointer-events: none;
+  }
+  .map-tool-button.hb-completed-toggle { font-size: 12px; font-weight: 700; color: white; }
   .map-tools { z-index: 20 !important; transition: opacity 180ms ease; }
   html:not(.map-controls-idle) .tools-idle .map-tools {
     opacity: 1 !important;
@@ -56,7 +81,32 @@ document.addEventListener('DOMContentLoaded',function(){
     pointer-events: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .map-tools { z-index: 20 !important; transition: none; }
+    .atlas-pin.pin-completed,
+  .atlas-pin.pin-completed .pin-icon,
+  .atlas-pin.pin-completed .pin-image,
+  .atlas-pin.pin-completed .parking-pin,
+  .atlas-pin.pin-completed .pickup-pin {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  .atlas-pin.pin-completed::after {
+    content: '✓';
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 4;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #22a75c;
+    border: 1px solid white;
+    color: white;
+    font: bold 12px/15px sans-serif;
+    text-align: center;
+    pointer-events: none;
+  }
+  .map-tool-button.hb-completed-toggle { font-size: 12px; font-weight: 700; color: white; }
+  .map-tools { z-index: 20 !important; transition: none; }
   }
 </style>
 <script>
@@ -378,7 +428,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.21 本次更新了图鉴资料，地图控件，备份优化。地图各缩放程度显示完整点位图标\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -408,7 +458,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var KEY = 'hb_notice_seen';
     var LINES = [
       '本次更新了图鉴资料，地图控件，备份优化',
-      '地图各缩放程度显示完整点位图标'
+      '地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
     function hideLayer(dlg){
