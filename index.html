@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.21 本次更新了图鉴资料，地图控件，备份优化\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本\nV1.12 折叠屏分栏 / 阔折叠适配 / 无评分载具紧凑卡 / 详情默认位置优先';
+      logBox.textContent = 'V1.21 本次更新了图鉴资料，地图控件，备份优化\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标\nV1.13 设置页新增项改为独立小节，修复错位与文字重复；日志只保留最近 5 个版本'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded',function(){
     function apply(){
       var dlg = document.querySelector('.release-dialog');
       if (!dlg) return;
-      if (isSeen()) {
+      if (isSeen() || document.getElementById('hb-version-notice')) {
         var b0 = dlg.querySelector('.release-close');
         if (b0 && !b0.__hbAuto) { b0.__hbAuto = 1; try { b0.click(); } catch (e) {} }
         hideLayer(dlg);
@@ -441,11 +441,36 @@ document.addEventListener('DOMContentLoaded',function(){
         c.addEventListener('pointerup', mark, true);
       }
     }
+    function showNotice(){
+      if (isSeen() || document.getElementById('hb-version-notice')) return;
+      var overlay = document.createElement('div');
+      overlay.id = 'hb-version-notice';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;';
+      var dialog = document.createElement('div');
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-label', VER + ' 版本更新公告');
+      dialog.style.cssText = 'width:100%;max-width:330px;padding:24px;box-sizing:border-box;border-radius:16px;background:#25252c;color:#fff;font:16px/1.6 sans-serif;box-shadow:0 18px 46px rgba(0,0,0,.5);';
+      var title = document.createElement('div');
+      title.style.cssText = 'font-size:18px;font-weight:700;margin-bottom:12px;';
+      title.textContent = VER + ' 版本更新公告';
+      var content = document.createElement('div');
+      content.textContent = LINES.join('\n');
+      var close = document.createElement('button');
+      close.textContent = '我知道了';
+      close.style.cssText = 'display:block;width:100%;margin-top:20px;padding:10px;border:0;border-radius:10px;background:#ef558d;color:#fff;font-size:16px;cursor:pointer;';
+      close.addEventListener('click', function(){
+        try { localStorage.setItem(KEY, VER); } catch (e) {}
+        overlay.remove();
+      });
+      dialog.append(title, content, close);
+      overlay.appendChild(dialog);
+      document.body.appendChild(overlay);
+    }
     function boot(){
-      apply();
+      showNotice();
       try { new MutationObserver(apply).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
-      var n = 0;
-      var tm = setInterval(function(){ apply(); if (++n > 40) clearInterval(tm); }, 400);
+      apply();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
