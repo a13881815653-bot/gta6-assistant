@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-<script src="assets/app.js?v=1.22-guide-note"></script>
+<script src="assets/app.js?v=1.2.3"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var sec2 = document.createElement('div');
     sec2.className = 'hb-sec';
     sec2.appendChild(mkH2('关于应用'));
-    sec2.appendChild(mkRow('版本信息', mkVal('V1.22')));
+    sec2.appendChild(mkRow('版本信息', mkVal('V1.2.3')));
     sec2.appendChild(mkRow('可用平台', mkVal('本地单文件 · 手机 · 平板')));
     sec2.appendChild(mkRow('隐私授权', mkVal('数据仅存本机')));
     var logBox = null;
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.22 新增载具、武器与地图点位双向联动；地图和图鉴获取时均可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.2.3 新增属性提升攻略、豪华腕表图鉴、地图筛选和点位，补充载具、武器及保险箱资料。\nV1.22 新增载具、武器与地图点位双向联动；地图和图鉴获取时均可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -454,13 +454,12 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 
   (function hbNotice(){
-    var VER = 'V1.22';
+    var VER = 'V1.2.3';
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '新增载具、武器与地图点位双向联动。',
-      '在地图标记完成或取消完成可同步车库与已获取状态。',
-      '在地图及图鉴获取时可选择具体地点或无指定地点。',
-      '新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。'
+      '新增19条属性提升攻略、34款豪华腕表。',
+      '补充载具、武器及保险箱获取资料。',
+      '新增地图筛选、停车点和游戏彩蛋攻略。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
     function hideLayer(dlg){
