@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-<script src="assets/app.js?v=1.2.3"></script>
+<script src="assets/app.js?v=1.2.3-share"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.2.3 新增属性提升攻略、豪华腕表图鉴、地图筛选和点位，补充载具、武器及保险箱资料。\nV1.22 新增载具、武器与地图点位双向联动；地图和图鉴获取时均可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.2.3 新增属性提升攻略（支持分享与地图定位）、豪华腕表图鉴、地图筛选和点位，补充载具、武器及保险箱资料。\nV1.22 新增载具、武器与地图点位双向联动；地图和图鉴获取时均可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。新增74条隐藏内容联动，未联动攻略标注提示，地图点位保留原始坐标。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -457,7 +457,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var VER = 'V1.2.3';
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '新增19条属性提升攻略、34款豪华腕表。',
+      '新增19条属性提升攻略（可分享）、34款豪华腕表。',
       '补充载具、武器及保险箱获取资料。',
       '新增地图筛选、停车点和游戏彩蛋攻略。'
     ];
