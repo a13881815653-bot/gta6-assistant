@@ -181,8 +181,8 @@ document.addEventListener('DOMContentLoaded',function(){
     wakeMapControls();
   })();
 </script>
-<style>[id^="pages/catalog/catalog"] .weapon-slot .entry-picture{position:relative;display:block!important;aspect-ratio:2 / 1!important}[id^="pages/catalog/catalog"] .weapon-slot .entry-category{position:absolute!important;top:0;left:0;z-index:2}[id^="pages/catalog/catalog"] .weapon-slot .thumb{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}</style><link rel="stylesheet" href="assets/sidebar-nav.css?v=2">
-<script src="assets/sidebar-nav.js?v=3" defer></script>
+<style>[id^="pages/catalog/catalog"] .weapon-slot .entry-picture{position:relative;display:block!important;aspect-ratio:2 / 1!important}[id^="pages/catalog/catalog"] .weapon-slot .entry-category{position:absolute!important;top:0;left:0;z-index:2}[id^="pages/catalog/catalog"] .weapon-slot .thumb{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}</style><link rel="stylesheet" href="assets/sidebar-nav.css?v=4">
+<script src="assets/sidebar-nav.js?v=5" defer></script>
 </head>
   <body>
 
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.2.8 新增可收起侧边导航与地图分类列表，优化密集点位渲染。\nV1.2.7 修复武器图片裁切，优化图鉴图片加载，统一载具位置地图及点位高亮。\nV1.2.6 优化页面切换与操作流畅度。\nV1.2.5 优化资源加载速度，修复地图隐藏状态记忆。\nV1.2.4 新增基础车型与变体快捷对比。'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.2.8 新增悬浮侧边导航与地图分类列表，优化密集点位渲染。\nV1.2.7 修复武器图片裁切，优化图鉴图片加载，统一载具位置地图及点位高亮。\nV1.2.6 优化页面切换与操作流畅度。\nV1.2.5 优化资源加载速度，修复地图隐藏状态记忆。\nV1.2.4 新增基础车型与变体快捷对比。'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -477,10 +477,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
   (function hbNotice(){
     var VER = 'V1.2.8';
-    var NOTICE_REV = VER;
+    var NOTICE_REV = VER + "-overlay";
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '新增可收起侧边导航与地图分类列表，优化密集点位渲染。'
+      '新增悬浮侧边导航与地图分类列表，优化密集点位渲染。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === NOTICE_REV; } catch (e) { return false; } }
     function hideLayer(dlg){
