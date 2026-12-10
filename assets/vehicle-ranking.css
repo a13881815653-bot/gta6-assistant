@@ -1,0 +1,177 @@
+.hb-ranking-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 .75rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--game-line, rgba(255, 255, 255, .24));
+  border-radius: .65rem;
+  background: var(--game-surface, rgba(26, 29, 47, .48));
+  color: var(--game-text-accent, #f8bbdf);
+  font-weight: 700;
+  text-align: left;
+}
+.hb-ranking-entry .hb-ranking-chevron {
+  color: inherit;
+  font-size: 1.2em;
+}
+.hb-vehicle-ranking {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--game-page-fill, var(--game-background, #393853));
+  color: var(--page-heading, #fff);
+  font: inherit;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+.hb-vehicle-ranking * {
+  box-sizing: border-box;
+}
+.hb-rank-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  height: 100%;
+  min-height: 0;
+  padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+}
+.hb-rank-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 64px;
+}
+.hb-rank-title {
+  margin: 0 44px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+}
+.hb-rank-back {
+  position: absolute;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 36px;
+  line-height: 1;
+}
+.hb-rank-summary {
+  padding: 3px 0 14px;
+  font-size: .8rem;
+  color: var(--body-font, var(--game-secondary, rgba(255, 255, 255, .78)));
+}
+.hb-rank-columns, .hb-rank-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.hb-rank-columns {
+  flex-shrink: 0;
+  padding: 10px;
+  border-bottom: 1px solid var(--game-line, #ffffff33);
+  color: var(--body-font, var(--game-secondary, #e0deeb));
+  font-size: .75rem;
+}
+.hb-rank-columns span:last-child {
+  text-align: right;
+}
+.hb-rank-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.hb-rank-row {
+  min-height: 66px;
+  padding: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--game-line, #ffffff30);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.hb-rank-row:active {
+  background: rgba(255, 255, 255, .13);
+}
+.hb-rank-number, .hb-rank-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.hb-rank-number {
+  color: var(--body-font, var(--game-secondary, #e2e0ef));
+  text-align: center;
+}
+.hb-rank-leading, .hb-rank-score {
+  color: var(--accent-font, var(--game-text-accent, #ffc8ea));
+}
+.hb-rank-description {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hb-rank-name {
+  font-size: .95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hb-rank-meta {
+  font-size: .72rem;
+  color: var(--body-font, var(--game-secondary, #e2e0ef));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-rank-score {
+  text-align: right;
+  font-size: 1.1rem;
+}
+.hb-rank-unrated {
+  padding: 16px 10px 8px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--body-font, var(--game-secondary, #d8d7e4));
+}
+.hb-rank-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--game-line, #ffffff30);
+}
+.hb-rank-jump {
+  flex: 1;
+  min-height: 45px;
+  border: 1px solid var(--game-line, #ffffff38);
+  border-radius: 24px;
+  background: var(--game-surface, #262838);
+  color: var(--game-text-accent, #ffc8ea);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hb-vehicle-ranking button:focus-visible {
+  outline: 2px solid var(--game-text-accent, #ffc8ea);
+  outline-offset: -3px;
+}
