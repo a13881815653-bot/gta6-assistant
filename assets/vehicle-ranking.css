@@ -245,3 +245,67 @@
     font-size: .65rem;
   }
 }
+
+.hb-rank-search-toggle {
+  position: absolute;
+  right: 0;
+  min-width: 50px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--game-line, #ffffff44);
+  border-radius: 18px;
+  background: var(--game-surface, #262838);
+  color: var(--game-text-accent, #ffc8ea);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hb-rank-search-bar {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 0 0 10px;
+}
+.hb-rank-search-bar[hidden],
+.hb-rank-list-item[hidden],
+.hb-rank-unrated[hidden],
+.hb-rank-empty[hidden] {
+  display: none;
+}
+.hb-rank-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--game-line, #ffffff44);
+  border-radius: 10px;
+  background: var(--game-surface, #303246);
+  color: var(--page-heading, #fff);
+  font: inherit;
+  font-size: 16px;
+  outline-color: var(--game-text-accent, #ffc8ea);
+  user-select: text;
+}
+.hb-rank-search-input::placeholder {
+  color: var(--game-secondary, #c6c4d0);
+}
+.hb-rank-search-clear {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--game-surface, #262838);
+  color: var(--game-text-accent, #ffc8ea);
+  font: inherit;
+  font-size: .82rem;
+}
+.hb-rank-empty {
+  padding: 48px 10px;
+  text-align: center;
+  color: var(--game-secondary, #e0deeb);
+}
+@media (max-width: 360px) {
+  .hb-rank-title {
+    font-size: 1rem;
+    margin-inline: 50px;
+  }
+}

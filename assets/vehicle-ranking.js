@@ -25,7 +25,7 @@
   }
 
   function storePosition() {
-    if (!active) return;
+    if (!active || active.query) return;
     savedScroll = active.list.scrollTop;
     try {
       localStorage.setItem(storageKey, String(savedScroll));
@@ -127,7 +127,11 @@
     returnContext.navigateBack();
   }
 
-  function open(vehicles, scoreFor, navigateToDetail, navigateBack) {
+  function normalizeSearch(value) {
+    return String(value || '').normalize('NFKC').toLowerCase();
+  }
+
+  function open(vehicles, scoreFor, navigateToDetail, navigateBack, restored = {}) {
     if (active) return;
     const ranked = vehicles.map((item, order) => {
       const result = scoreFor(item);
@@ -157,27 +161,59 @@
     back.setAttribute('aria-label', '返回载具图鉴');
     const title = element('h1', 'hb-rank-title', '载具评分排行榜');
     title.id = 'hb-rank-title';
-    header.append(back, title);
-    const summary = element('div', 'hb-rank-summary',
-      '共 ' + ranked.length + ' 辆 · 已评分 ' + scoredCount + ' 辆 · 综合评分降序');
+    const searchToggle = button('hb-rank-search-toggle', '搜索', () => {
+      const opening = searchBar.hidden;
+      searchBar.hidden = !opening;
+      searchToggle.setAttribute('aria-expanded', String(opening));
+      if (opening) searchInput.focus({preventScroll: true});
+      else {
+        searchInput.value = '';
+        applySearch();
+        searchToggle.focus({preventScroll: true});
+      }
+    });
+    searchToggle.setAttribute('aria-label', '搜索载具');
+    searchToggle.setAttribute('aria-expanded', 'false');
+    header.append(back, title, searchToggle);
+    const searchBar = element('div', 'hb-rank-search-bar');
+    searchBar.hidden = true;
+    const searchInput = element('input', 'hb-rank-search-input');
+    searchInput.type = 'search';
+    searchInput.placeholder = '搜索中英文名称、车型';
+    searchInput.setAttribute('aria-label', '搜索中英文名称、车型');
+    const clearSearch = button('hb-rank-search-clear', '清除', () => {
+      searchInput.value = '';
+      applySearch();
+      searchInput.focus({preventScroll: true});
+    });
+    searchBar.append(searchInput, clearSearch);
+    const baseSummary = '共 ' + ranked.length + ' 辆 · 已评分 ' + scoredCount + ' 辆 · 综合评分降序';
+    const summary = element('div', 'hb-rank-summary', baseSummary);
+    summary.setAttribute('aria-live', 'polite');
     const columns = element('div', 'hb-rank-columns');
     columns.append(element('span', '', '排名'), element('span', '', '载具'), element('span', '', '评分'));
     const list = element('div', 'hb-rank-list');
     list.setAttribute('role', 'list');
     list.setAttribute('aria-label', '全部载具评分');
     const fragment = document.createDocumentFragment();
+    const searchableRows = [];
+    const unratedHeading = element('div', 'hb-rank-unrated',
+      '暂无综合评分 · ' + (ranked.length - scoredCount) + ' 辆');
     let rank = 0;
     let lastScore = null;
     ranked.forEach((row, index) => {
       if (index === scoredCount && scoredCount !== ranked.length) {
-        fragment.appendChild(element('div', 'hb-rank-unrated',
-          '暂无综合评分 · ' + (ranked.length - scoredCount) + ' 辆'));
+        fragment.appendChild(unratedHeading);
       }
       if (row.score !== null && row.score !== lastScore) rank = index + 1;
       lastScore = row.score;
       const rowButton = button('hb-rank-row', null, () => {
         returnContext = {
-          args: [vehicles, scoreFor, navigateToDetail, navigateBack],
+          args: [vehicles, scoreFor, navigateToDetail, navigateBack, {
+            query: searchInput.value,
+            searchOpen: !searchBar.hidden,
+            scrollTop: list.scrollTop
+          }],
           catalogHash: location.hash,
           navigateBack
         };
@@ -208,9 +244,41 @@
       const item = element('div', 'hb-rank-list-item');
       item.setAttribute('role', 'listitem');
       item.appendChild(rowButton);
+      const terms = [row.item.name, row.item.nameEn, row.item.type,
+        ...(row.item.aliases || [])].filter(Boolean).join(' ');
+      searchableRows.push({element: item, text: normalizeSearch(terms), scored: row.score !== null});
       fragment.appendChild(item);
     });
+    const empty = element('div', 'hb-rank-empty', '没有找到匹配的载具');
+    empty.hidden = true;
+    fragment.appendChild(empty);
     list.appendChild(fragment);
+
+    function applySearch(restoreScroll) {
+      const query = normalizeSearch(searchInput.value).trim();
+      const previousQuery = active.query;
+      if (!previousQuery && query && restoreScroll === undefined) storePosition();
+      const terms = query.split(/\s+/).filter(Boolean);
+      let matches = 0;
+      let unrated = 0;
+      for (const row of searchableRows) {
+        const matched = terms.every(term => row.text.includes(term));
+        row.element.hidden = !matched;
+        if (matched) {
+          matches++;
+          if (!row.scored) unrated++;
+        }
+      }
+      active.query = query;
+      unratedHeading.hidden = unrated === 0;
+      unratedHeading.textContent = '暂无综合评分 · ' + unrated + ' 辆';
+      empty.hidden = matches !== 0;
+      summary.textContent = query ? '找到 ' + matches + ' / ' + ranked.length + ' 辆 · 保留总榜排名' : baseSummary;
+      if (restoreScroll !== undefined) list.scrollTop = restoreScroll;
+      else if (query) list.scrollTop = 0;
+      else if (previousQuery) list.scrollTop = savedScroll;
+    }
+    searchInput.addEventListener('input', () => applySearch());
 
     const actions = element('footer', 'hb-rank-actions');
     const top = button('hb-rank-jump', '↑ 回到顶部', () => {
@@ -222,11 +290,16 @@
       storePosition();
     });
     actions.append(top, bottom);
-    panel.append(header, summary, columns, list, actions);
+    panel.append(header, searchBar, summary, columns, list, actions);
     root.appendChild(panel);
     document.body.appendChild(root);
-    active = {root, list, previousFocus, saveTimer: null, photoObserver: null};
-    list.scrollTop = savedScroll;
+    active = {root, list, previousFocus, query: '', saveTimer: null, photoObserver: null};
+    if (restored.searchOpen) {
+      searchBar.hidden = false;
+      searchToggle.setAttribute('aria-expanded', 'true');
+    }
+    searchInput.value = restored.query || '';
+    applySearch(restored.scrollTop ?? savedScroll);
     active.photoObserver = observePhotos(list);
     list.addEventListener('scroll', () => {
       if (!active || active.list !== list) return;
