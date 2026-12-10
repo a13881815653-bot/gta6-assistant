@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.22 新增载具、武器与地图点位双向联动；图鉴获取时可选择具体获取地点或无指定地点。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.22 新增载具、武器与地图点位双向联动；图鉴获取时可选择具体获取地点或无指定地点。修复取消最后一个完成点位时同步取消获取状态。\nV1.21 本次更新了图鉴资料，地图控件，备份优化。地图放大后显示完整点位图标，已完成点位带绿色勾，可一键隐藏或显示\nV1.2 修复了已知的错误，优化了所有加载的速度\nV1.15 设置页“清除所有存储数据”改为点击后弹窗确认，触碰不再直接清档\nV1.14 修复地图部分点位图标空白：武器、食品、活动、载具等 88 个点位回落到分类图标'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var KEY = 'hb_notice_seen';
     var LINES = [
       '新增载具、武器与地图点位双向联动。',
-      '在地图标记完成可同步车库与已获取状态。',
+      '在地图标记完成或取消完成可同步车库与已获取状态。',
       '在图鉴获取时可选择具体地点或无指定地点。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === VER; } catch (e) { return false; } }
