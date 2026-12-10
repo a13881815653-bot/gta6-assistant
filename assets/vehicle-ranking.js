@@ -20,7 +20,11 @@
   function button(className, text, action) {
     const node = element('button', className, text);
     node.type = 'button';
-    node.addEventListener('click', action);
+    node.addEventListener('click', event => {
+      event.stopPropagation();
+      active?.playSound();
+      action(event);
+    });
     return node;
   }
 
@@ -50,6 +54,7 @@
     if (!active) return;
     if (event.key === 'Escape') {
       event.preventDefault();
+      active.playSound();
       close();
     } else if (event.key === 'Tab') {
       const buttons = active.root.querySelectorAll('button');
@@ -124,6 +129,7 @@
 
   function returnToRanking() {
     if (!canReturn()) return;
+    returnContext.playSound();
     returnContext.navigateBack();
   }
 
@@ -131,7 +137,7 @@
     return String(value || '').normalize('NFKC').toLowerCase();
   }
 
-  function open(vehicles, scoreFor, navigateToDetail, navigateBack, restored = {}) {
+  function open(vehicles, scoreFor, navigateToDetail, navigateBack, playSound, restored = {}) {
     if (active) return;
     const ranked = vehicles.map((item, order) => {
       const result = scoreFor(item);
@@ -181,6 +187,10 @@
     searchInput.type = 'search';
     searchInput.placeholder = '搜索中英文名称、车型';
     searchInput.setAttribute('aria-label', '搜索中英文名称、车型');
+    searchInput.addEventListener('click', event => {
+      event.stopPropagation();
+      playSound();
+    });
     const clearSearch = button('hb-rank-search-clear', '清除', () => {
       searchInput.value = '';
       applySearch();
@@ -209,13 +219,14 @@
       lastScore = row.score;
       const rowButton = button('hb-rank-row', null, () => {
         returnContext = {
-          args: [vehicles, scoreFor, navigateToDetail, navigateBack, {
+          args: [vehicles, scoreFor, navigateToDetail, navigateBack, playSound, {
             query: searchInput.value,
             searchOpen: !searchBar.hidden,
             scrollTop: list.scrollTop
           }],
           catalogHash: location.hash,
-          navigateBack
+          navigateBack,
+          playSound
         };
         close(false);
         navigateToDetail(row.item.id, resume);
@@ -293,7 +304,7 @@
     panel.append(header, searchBar, summary, columns, list, actions);
     root.appendChild(panel);
     document.body.appendChild(root);
-    active = {root, list, previousFocus, query: '', saveTimer: null, photoObserver: null};
+    active = {root, list, previousFocus, query: '', playSound, saveTimer: null, photoObserver: null};
     if (restored.searchOpen) {
       searchBar.hidden = false;
       searchToggle.setAttribute('aria-expanded', 'true');
