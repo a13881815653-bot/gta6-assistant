@@ -6,7 +6,7 @@
 <link rel="preload" as="script" href="assets/chunks/953.4c496d-1cdca0affad75db2.js">
 <link rel="preload" as="script" href="assets/chunks/mor.g.7584f1-1a3d3984bdd5957c.js">
 <link rel="preload" as="script" href="assets/chunks/swiper.min-df178d935914fb63.js">
-<script src="assets/app.js?v=1.2.8-categories"></script>
+<script src="assets/app.js?v=1.2.8-data-fixes"></script>
 <link rel="stylesheet" href="assets/vehicle-ranking.css?v=3">
 <style>
 .hb-compare-variants{margin:12px 0 4px}
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if (logBox) { logBox.parentNode.removeChild(logBox); logBox = null; updRow.lastChild.textContent = '最近 5 版 · 点击展开'; return; }
       logBox = document.createElement('div');
       logBox.className = 'hb-log';
-      logBox.textContent = 'V1.2.8 新增悬浮侧边导航与地图分类列表，优化点位渲染及筛选视角，修复按钮遮挡，完善全部显示与隐藏。\nV1.2.7 修复武器图片裁切，优化图鉴图片加载，统一载具位置地图及点位高亮。\nV1.2.6 优化页面切换与操作流畅度。\nV1.2.5 优化资源加载速度，修复地图隐藏状态记忆。\nV1.2.4 新增基础车型与变体快捷对比。'.split('\n').slice(0, 5).join('\n');
+      logBox.textContent = 'V1.2.8 新增侧边导航和地图分类，优化点位显示，修复地图控件及部分图鉴、任务攻略资料。\nV1.2.7 修复武器图片裁切，优化图鉴图片加载，统一载具位置地图及点位高亮。\nV1.2.6 优化页面切换与操作流畅度。\nV1.2.5 优化资源加载速度，修复地图隐藏状态记忆。\nV1.2.4 新增基础车型与变体快捷对比。'.split('\n').slice(0, 5).join('\n');
       sec2.appendChild(logBox);
 
 
@@ -477,10 +477,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
   (function hbNotice(){
     var VER = 'V1.2.8';
-    var NOTICE_REV = VER + "-categories";
+    var NOTICE_REV = VER + "-data-fixes";
     var KEY = 'hb_notice_seen';
     var LINES = [
-      '新增悬浮侧边导航与地图分类列表，优化点位渲染及筛选视角，修复按钮遮挡，完善全部显示与隐藏。'
+      '新增侧边导航和地图分类，优化点位显示，修复地图控件及部分图鉴、任务攻略资料。'
     ];
     function isSeen(){ try { return localStorage.getItem(KEY) === NOTICE_REV; } catch (e) { return false; } }
     function hideLayer(dlg){
