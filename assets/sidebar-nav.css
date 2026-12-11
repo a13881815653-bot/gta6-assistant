@@ -109,3 +109,6 @@ body.hb-split .tiga-page-wrap:last-child{left:calc(var(--hb-rail) + var(--hb-lef
 #hb-native-rail .hb-native-tabs{padding-top:calc(var(--hb-nav-bottom,76px) + 56px)!important}
 :is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-trigger{top:calc(var(--hb-nav-bottom,76px) + 8px)!important;left:50px!important;width:96px!important;min-width:96px!important;max-width:96px!important;height:36px!important;justify-content:center!important;padding:0 8px!important;box-sizing:border-box!important}
 :is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-trigger tiga-image{width:20px!important;height:20px!important;flex:0 0 20px}
+/* Keep the category count and two independent bulk actions visible together. */
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-summary.between{gap:5px}
+:is([id^="pages/atlas/atlas"],[id^="pages/atlas/point"]) .filter-summary .all-types-action{font-size:12px!important;padding:0 3px!important;min-width:0;white-space:nowrap}
